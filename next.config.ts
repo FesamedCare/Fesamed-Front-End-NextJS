@@ -1,8 +1,19 @@
 import type { NextConfig } from "next";
 
+// Hosts extra desde donde se muestran fotos (el almacenamiento de producción:
+// Cloudflare R2, un S3 nuevo, un dominio propio tipo files.fesamedcare.com).
+// Lista separada por comas, solo el nombre del host. Se lee al compilar, así
+// que cambiarla exige un nuevo despliegue.
+const storageHosts = (process.env.STORAGE_IMAGE_HOSTS ?? "")
+  .split(",")
+  .map((h) => h.trim())
+  .filter(Boolean)
+  .map((hostname) => ({ protocol: "https" as const, hostname }));
+
 const nextConfig: NextConfig = {
   images: {
     remotePatterns: [
+      ...storageHosts,
       {
         protocol: 'https',
         hostname: 'fesamedcare-local-testing.s3.us-east-2.amazonaws.com',
