@@ -15,6 +15,7 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
 import { useTranslation } from "@/i18n/LocaleProvider"
+import { UNFINISHED_SETTINGS_ENABLED } from "@/lib/features"
 
 // Estado global para mantener las secciones expandidas entre navegaciones
 let activeDropdownSections = new Set<string>()
@@ -124,7 +125,9 @@ export function ConfigSidebar() {
                 </>
               )}
 
-              {/* Perfil y visibilidad */}
+              {/* Perfil y visibilidad: solo maquetas, ver lib/features.ts */}
+              {UNFINISHED_SETTINGS_ENABLED && (
+              <>
               <SidebarMenuItem className="mt-2">
                 <div
                   className={cn(
@@ -175,6 +178,8 @@ export function ConfigSidebar() {
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 </>
+              )}
+              </>
               )}
             </SidebarMenu>
           </SidebarGroupContent>

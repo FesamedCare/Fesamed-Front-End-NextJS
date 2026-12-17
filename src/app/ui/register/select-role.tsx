@@ -7,7 +7,14 @@ import PatientAnimation from '../../../../public/lottie/patient.json';
 import DoctorAnimation from '../../../../public/lottie/doctor.json';
 import { useTranslation } from "@/i18n/LocaleProvider";
 
-const RoleCard = ({ href, animationData, title, description } : any) => {
+interface RoleCardProps {
+  href: string;
+  animationData: unknown;
+  title: string;
+  description: string;
+}
+
+const RoleCard = ({ href, animationData, title, description }: RoleCardProps) => {
   const defaultOptions = {
     loop: true,
     autoplay: true,
